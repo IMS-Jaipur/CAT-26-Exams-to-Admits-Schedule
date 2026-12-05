@@ -81,7 +81,7 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding:10px 0 30px}
 <header><div class="wrap">
   <div class="brand"><span class="dot"></span>IMS JAIPUR</div>
   <h1>CAT 26: Exams to Admits</h1>
-  <div class="sub">December 2026 – January 2027 · GDPI Lectures, ADMAT Offline &amp; Online Workshops</div>
+  <div class="sub">December 2026 – January 2027 · GDPI Lectures, XAT Offline &amp; Online Workshops</div>
   <div class="stats" id="stats"></div>
 </div></header>
 <main><div class="wrap">
@@ -98,8 +98,8 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding:10px 0 30px}
     <b>How to read this</b>
     <ul>
       <li><b style="color:var(--lec)">GDPI Lectures</b>: Clarity Series (1.x), Content Series (2.x), MBA Manthan and the Regional Achievers Workshop (RAW). Offline lectures are held at your centre; online lectures start at 9 PM.</li>
-      <li><b style="color:var(--off)">ADMAT Offline Workshops</b>: held at your centre from 1 PM to 3 PM, covering XAT and SNAP.</li>
-      <li><b style="color:var(--on)">ADMAT Online Workshops</b>: live sessions in the evening, at 7 PM or 10 PM.</li>
+      <li><b style="color:var(--off)">XAT Offline Workshops</b>: held at your centre from 1 PM to 3 PM, covering XAT and SNAP.</li>
+      <li><b style="color:var(--on)">XAT Online Workshops</b>: live sessions in the evening, at 7 PM or 10 PM.</li>
       <li>All times are in IST.</li>
     </ul>
   </div>
@@ -110,8 +110,8 @@ const EVENTS = [{"track":"on","date":"2026-12-02","start":1320,"end":1440,"time"
 const TRACKS = {
   all:{label:"All sessions"},
   lec:{label:"GDPI Lectures",color:"var(--lec)"},
-  off:{label:"ADMAT Offline",color:"var(--off)"},
-  on:{label:"ADMAT Online",color:"var(--on)"}
+  off:{label:"XAT Offline",color:"var(--off)"},
+  on:{label:"XAT Online",color:"var(--on)"}
 };
 const SERIES_C = {"Clarity Series":"var(--clarity)","Content Series":"var(--content)","Event":"var(--event)","Conversion Series":"var(--raw)",
   "Verbal":"var(--off)","Decision Making":"var(--off)","VARC":"var(--off)","DILR":"var(--off)","QA":"var(--off)"};
@@ -145,7 +145,7 @@ function card(e,now){
     if(e.series) tags.push(`<span class="tag" style="--tc:${SERIES_C[e.series]||"var(--lec)"}">${esc(e.series)}${e.code&&e.code!=="RAW"&&e.code!=="MM"?" · "+esc(e.code):""}</span>`);
     
   } else {
-    tags.push(`<span class="tag" style="--tc:${TRACKS[e.track].color}">${e.track==="off"?"ADMAT Offline":"ADMAT Online"}</span>`);
+    tags.push(`<span class="tag" style="--tc:${TRACKS[e.track].color}">${e.track==="off"?"XAT Offline":"XAT Online"}</span>`);
     if(e.series) tags.push(`<span class="tag" style="--tc:var(--navy2)">${esc(e.series)}</span>`);
   }
   const meta=[];
@@ -191,7 +191,7 @@ function chips(){
   document.getElementById("chips").innerHTML = Object.entries(TRACKS).map(([k,t])=>
     `<button class="chip" data-k="${k}" aria-pressed="${k===filter}">${t.color?`<span class="sw" style="background:${t.color}"></span>`:""}${t.label} · ${counts[k]||0}</button>`).join("");
   document.getElementById("stats").innerHTML =
-    `<div class="stat"><b>${counts.lec}</b>GDPI Lectures</div><div class="stat"><b>${counts.off}</b>ADMAT offline</div><div class="stat"><b>${counts.on}</b>ADMAT online</div>`;
+    `<div class="stat"><b>${counts.lec}</b>GDPI Lectures</div><div class="stat"><b>${counts.off}</b>XAT offline</div><div class="stat"><b>${counts.on}</b>XAT online</div>`;
 }
 document.getElementById("chips").addEventListener("click",ev=>{
   const b=ev.target.closest(".chip"); if(!b) return; filter=b.dataset.k; chips(); render();
